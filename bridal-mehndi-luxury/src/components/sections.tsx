@@ -180,7 +180,7 @@ export function ServiceArea() {
         <p className="lead">Anjali Artist A.C Market, Howrah — 711101 mein based hain aur Howrah ke saath nearby Kolkata areas mein mehndi home service provide karti hain.</p>
         <p>Bridal mehndi, engagement, Arabic, traditional, festival aur guest mehndi ke liye design aapke occasion, coverage aur budget ke according plan hota hai. Home-service availability aur travel charges location par depend karte hain.</p>
         <div className="service-area-actions">
-          <a href="tel:+917003961589">Call: +91 70039 61589 <ArrowRight /></a>
+          <a href="tel:+916290855062">Call: +91 62908 55062 <ArrowRight /></a>
           <a href="mailto:anjalirai2229@gmail.com">Email enquiry <ArrowRight /></a>
           <a href="https://maps.google.com/?q=A.C+Market+Howrah+711101" target="_blank" rel="noreferrer">A.C Market on Maps <MapPin /></a>
         </div>
@@ -207,7 +207,7 @@ export function Footer() {
       <div className="footer-grid">
         <div><strong>ANJALI</strong><span>Mehndi Artist</span><p>Bridal, Arabic aur custom mehndi designs—Howrah se, dil se.</p></div>
         <div><small>VISIT</small><p><MapPin />A.C Market<br />Howrah — 711101</p><a href="https://maps.google.com/?q=A.C+Market+Howrah+711101" target="_blank" rel="noreferrer">Google Maps par dekhein ↗</a></div>
-        <div><small>CONTACT</small><a href="mailto:anjalirai2229@gmail.com">anjalirai2229@gmail.com</a><a href="tel:+917003961589">+91 70039 61589</a><p><Clock3 />Visit by prior appointment</p></div>
+        <div><small>CONTACT</small><a href="mailto:anjalirai2229@gmail.com">anjalirai2229@gmail.com</a><a href="tel:+916290855062">+91 62908 55062</a><p><Clock3 />Visit by prior appointment</p></div>
         <div><small>SOCIAL</small><p>Official profiles coming soon.</p></div>
       </div>
       <div className="footer-bottom"><span>© 2026 Anjali Artist</span><span>Privacy · Terms</span><span>Har design pyaar se banaya gaya.</span></div>

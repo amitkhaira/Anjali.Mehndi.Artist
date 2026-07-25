@@ -14,8 +14,8 @@ export const business = {
     "Bridal, Arabic, traditional and custom mehndi artist serving Howrah and nearby Kolkata with studio appointments and home service.",
   shortDescription:
     "Bridal and custom mehndi artist in Howrah, West Bengal.",
-  phoneDisplay: "+91 70039 61589",
-  phone: "+917003961589",
+  phoneDisplay: "+91 62908 55062",
+  phone: "+916290855062",
   email: "anjalirai2229@gmail.com",
   address: {
     street: "A.C Market",
