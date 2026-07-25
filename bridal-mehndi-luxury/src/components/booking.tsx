@@ -6,6 +6,7 @@ import { Check, Mail, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
+import { whatsappUrl } from "@/lib/contact";
 import { emailInquiryAdapter } from "@/lib/adapters";
 import { Motif } from "./experience-shell";
 
@@ -71,7 +72,7 @@ export function Booking() {
               <Field label="Anjali ke liye message" error={errors.message?.message}><textarea rows={3} placeholder="Design choice, outfit colour ya koi special request…" {...register("message")} /></Field>
               <div className="form-actions">
                 <button className="submit-button" disabled={isSubmitting || unavailable}>{isSubmitting ? "Enquiry bhej rahe hain…" : "Availability check karein"}<Mail /></button>
-                <a href="https://wa.me/917003961589" target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp par baat karein</a>
+                <a href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp par baat karein</a>
               </div>
               {submitError && <p className="form-submit-error" role="alert">{submitError}</p>}
             </motion.form>

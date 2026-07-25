@@ -6,6 +6,7 @@ import Lenis from "lenis";
 import { CalendarDays, Camera, Menu, MessageCircle, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { whatsappUrl } from "@/lib/contact";
 import { navItems } from "@/lib/data";
 
 function Mark({ compact = false }: { compact?: boolean }) {
@@ -110,7 +111,7 @@ function MobileDock() {
     <nav className="mobile-dock" aria-label="Quick actions">
       <Link href="#portfolio"><span>✦</span>Work</Link>
       <Link href="#book" className="dock-main"><CalendarDays /><span>Book</span></Link>
-      <a href="https://wa.me/917003961589" target="_blank" rel="noreferrer"><MessageCircle />WhatsApp</a>
+      <a href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle />WhatsApp</a>
     </nav>
   );
 }
@@ -155,7 +156,7 @@ export function ExperienceShell({ children }: { children: React.ReactNode }) {
       <motion.div className="scroll-progress" style={{ scaleX }} />
       <Navigation />
       {children}
-      <a className="whatsapp-float" href="https://wa.me/917003961589?text=Hello%20Anjali%20di%2C%20mujhe%20mehndi%20booking%20ke%20baare%20mein%20baat%20karni%20hai." target="_blank" rel="noreferrer" aria-label="WhatsApp Anjali Artist"><MessageCircle /><span>WhatsApp pe baat karein</span></a>
+      <a className="whatsapp-float" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp Anjali Artist"><MessageCircle /><span>WhatsApp pe baat karein</span></a>
       <MobileDock />
     </>
   );
