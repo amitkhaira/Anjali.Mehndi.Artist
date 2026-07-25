@@ -75,9 +75,9 @@ export function Transformation() {
       <div className="compare-wrap">
         <div className="compare-labels"><span>Simple style</span><span>Full bridal style</span></div>
         <div className="compare">
-          <Image src="/images/gallery-bridal-1.png" alt="Detailed full bridal mehndi design" fill sizes="100vw" />
+          <Image src="/images/gallery-bridal-1.png" alt="Detailed full bridal mehndi design" fill sizes="(max-width: 640px) 100vw, 84vw" />
           <div className="compare-before" style={{ width: `${position}%` }}>
-            <Image src="/images/gallery-simple-1.png" alt="Simple minimal mehndi design" fill sizes="100vw" />
+            <Image src="/images/gallery-simple-1.png" alt="Simple minimal mehndi design" fill sizes="(max-width: 640px) 100vw, 84vw" />
           </div>
           <input aria-label="Reveal before and after" type="range" min="5" max="95" value={position} onChange={(event) => setPosition(Number(event.target.value))} />
           <div className="compare-line" style={{ left: `${position}%` }}><span><ArrowLeft /><ArrowRight /></span></div>

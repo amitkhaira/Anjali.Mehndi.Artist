@@ -65,7 +65,7 @@ function Cursor() {
     window.addEventListener("mousemove", move);
     return () => window.removeEventListener("mousemove", move);
   }, []);
-  return <div className="luxury-cursor" ref={cursor}><span /></div>;
+  return <div className="pointer-ring" ref={cursor}><span /></div>;
 }
 
 function Navigation() {
@@ -122,10 +122,31 @@ export function ExperienceShell({ children }: { children: React.ReactNode }) {
     const month = new Date().getMonth();
     document.documentElement.dataset.season = month >= 8 && month <= 10 ? "festive" : "wedding";
     const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+    const handleAnchorClick = (event: MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+      const hash = anchor?.getAttribute("href");
+      if (!hash || hash === "#") return;
+
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
+
+      event.preventDefault();
+      lenis.scrollTo(target, {
+        offset: hash === "#top" ? 0 : -80,
+        duration: 1.1,
+      });
+      window.history.pushState(null, "", hash);
+    };
     let frame = 0;
     const raf = (time: number) => { lenis.raf(time); frame = requestAnimationFrame(raf); };
+    document.addEventListener("click", handleAnchorClick, true);
     frame = requestAnimationFrame(raf);
-    return () => { cancelAnimationFrame(frame); lenis.destroy(); };
+    return () => {
+      document.removeEventListener("click", handleAnchorClick, true);
+      cancelAnimationFrame(frame);
+      lenis.destroy();
+    };
   }, []);
   return (
     <>

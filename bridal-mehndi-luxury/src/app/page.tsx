@@ -2,7 +2,7 @@ import { Booking } from "@/components/booking";
 import { StyleConcierge } from "@/components/concierge";
 import { ExperienceShell } from "@/components/experience-shell";
 import { Portfolio, Transformation } from "@/components/portfolio";
-import { Atelier, BrideStories, FAQ, Footer, Hero, InstagramGallery, Pricing, Recognition, Services, Trust } from "@/components/sections";
+import { Atelier, BrideStories, FAQ, Footer, Hero, InstagramGallery, Pricing, Recognition, ServiceArea, Services, Trust } from "@/components/sections";
 
 export default function Home() {
   return (
@@ -19,6 +19,7 @@ export default function Home() {
         <StyleConcierge />
         <InstagramGallery />
         <Pricing />
+        <ServiceArea />
         <Booking />
         <FAQ />
       </main>

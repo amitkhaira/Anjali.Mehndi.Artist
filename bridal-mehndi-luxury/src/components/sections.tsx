@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import useEmblaCarousel from "embla-carousel-react";
@@ -12,23 +12,6 @@ import { faqs, instagram, packages, services, stories } from "@/lib/data";
 import { Motif, Reveal, SectionTitle } from "./experience-shell";
 
 gsap.registerPlugin(ScrollTrigger);
-
-function Counter({ value, suffix }: { value: number; suffix: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const visible = useInView(ref, { once: true });
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    if (!visible) return;
-    const start = performance.now();
-    const run = (now: number) => {
-      const progress = Math.min((now - start) / 1600, 1);
-      setCount(Math.floor(value * (1 - Math.pow(1 - progress, 3))));
-      if (progress < 1) requestAnimationFrame(run);
-    };
-    requestAnimationFrame(run);
-  }, [visible, value]);
-  return <span ref={ref}>{count}{suffix}</span>;
-}
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -78,12 +61,17 @@ export function Hero() {
 }
 
 export function Trust() {
-  const stats = [[500, "+", "Happy clients"], [8, "+", "Years of experience"], [4.9, "★", "Client rating"], [50, "+", "Mehndi styles"]] as const;
+  const highlights = [
+    ["Bridal", "Custom storytelling"],
+    ["Arabic", "Elegant floral work"],
+    ["Home", "Service available"],
+    ["Howrah", "A.C Market · 711101"],
+  ] as const;
   return (
     <section className="trust">
       <div className="trust-note"><Motif className="tiny-motif" /><p>Howrah ki brides ka<br /><em>trusted choice.</em></p></div>
       <div className="stats">
-        {stats.map(([value, suffix, label]) => <div className="stat" key={label}><Counter value={value} suffix={suffix} /><small>{label}</small></div>)}
+        {highlights.map(([value, label]) => <div className="stat" key={label}><span>{value}</span><small>{label}</small></div>)}
       </div>
     </section>
   );
@@ -110,7 +98,7 @@ export function BrideStories() {
   return (
     <section className="stories" id="stories">
       <div className="story-image">
-        <AnimatePresence mode="wait"><motion.div key={story.image} initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }}><Image src={story.image} alt={`${story.bride} wedding`} fill sizes="(max-width: 900px) 100vw, 55vw" /></motion.div></AnimatePresence>
+        <AnimatePresence mode="wait"><motion.div key={story.image} initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }}><Image src={story.image} alt={`${story.bride} bridal mehndi design`} fill sizes="(max-width: 900px) 100vw, 55vw" /></motion.div></AnimatePresence>
         <button aria-label="Play bride film"><Play fill="currentColor" /><span>Watch their story</span></button>
       </div>
       <div className="story-copy">
@@ -160,9 +148,9 @@ export function InstagramGallery() {
   const [emblaRef] = useEmblaCarousel({ loop: true, align: "start" });
   return (
     <section className="instagram-section section-pad" id="instagram">
-      <div className="instagram-head"><SectionTitle eyebrow="Latest designs" title={<>Instagram se<br /><em>fresh inspiration.</em></>} /><a href="https://instagram.com" target="_blank" rel="noreferrer"><Camera /> @anjali.mehndi.artist</a></div>
+      <div className="instagram-head"><SectionTitle eyebrow="Latest designs" title={<>Mehndi ki<br /><em>fresh inspiration.</em></>} /><span className="profile-pending"><Camera /> Design diary</span></div>
       <div className="insta-viewport" ref={emblaRef}><div className="insta-track">
-        {instagram.map((image, i) => <a href="https://instagram.com" className="insta-card" key={image} target="_blank" rel="noreferrer"><Image src={image} alt={`Anjali Artist mehndi design ${i + 1}`} fill sizes="(max-width: 700px) 75vw, 30vw" /><span>{i % 2 ? <Heart /> : <Play fill="currentColor" />}<small>{i % 2 ? "Loved design" : "Reel dekhein"}</small></span><i>0{i + 1}</i></a>)}
+        {instagram.map((image, i) => <div className="insta-card" key={image}><Image src={image} alt={`Anjali Artist mehndi design ${i + 1}`} fill sizes="(max-width: 700px) 75vw, 30vw" /><span>{i % 2 ? <Heart /> : <Play fill="currentColor" />}<small>{i % 2 ? "Loved design" : "Design dekhein"}</small></span><i>0{i + 1}</i></div>)}
       </div></div>
     </section>
   );
@@ -176,6 +164,26 @@ export function Pricing() {
         {packages.map((item) => <Reveal className={`price-card ${item.featured ? "featured" : ""}`} key={item.name}>
           {item.featured && <span className="price-ribbon">Sabse popular</span>}<small>ANJALI / {item.name}</small><h3>{item.name}</h3><p>{item.desc}</p><strong>{item.price}</strong><ul>{item.features.map((feature) => <li key={feature}><Star fill="currentColor" />{feature}</li>)}</ul><a href="#book">Price confirm karein <ArrowRight /></a>
         </Reveal>)}
+      </div>
+    </section>
+  );
+}
+
+export function ServiceArea() {
+  return (
+    <section className="service-area section-pad" aria-labelledby="service-area-title">
+      <div className="service-area-heading">
+        <span className="eyebrow"><i />Howrah & nearby Kolkata</span>
+        <h2 id="service-area-title">Bridal mehndi artist<br /><em>aapke paas.</em></h2>
+      </div>
+      <div className="service-area-copy">
+        <p className="lead">Anjali Artist A.C Market, Howrah — 711101 mein based hain aur Howrah ke saath nearby Kolkata areas mein mehndi home service provide karti hain.</p>
+        <p>Bridal mehndi, engagement, Arabic, traditional, festival aur guest mehndi ke liye design aapke occasion, coverage aur budget ke according plan hota hai. Home-service availability aur travel charges location par depend karte hain.</p>
+        <div className="service-area-actions">
+          <a href="tel:+917003961589">Call: +91 70039 61589 <ArrowRight /></a>
+          <a href="mailto:anjalirai2229@gmail.com">Email enquiry <ArrowRight /></a>
+          <a href="https://maps.google.com/?q=A.C+Market+Howrah+711101" target="_blank" rel="noreferrer">A.C Market on Maps <MapPin /></a>
+        </div>
       </div>
     </section>
   );
@@ -199,8 +207,8 @@ export function Footer() {
       <div className="footer-grid">
         <div><strong>ANJALI</strong><span>Mehndi Artist</span><p>Bridal, Arabic aur custom mehndi designs—Howrah se, dil se.</p></div>
         <div><small>VISIT</small><p><MapPin />A.C Market<br />Howrah — 711101</p><a href="https://maps.google.com/?q=A.C+Market+Howrah+711101" target="_blank" rel="noreferrer">Google Maps par dekhein ↗</a></div>
-        <div><small>CONTACT</small><a href="mailto:anjalirai2229@gmail.com">anjalirai2229@gmail.com</a><a href="tel:+917003961589">+91 70039 61589</a><p><Clock3 />Mon–Sun · 10am–8pm</p></div>
-        <div><small>FOLLOW</small><a href="#">Instagram ↗</a><a href="#">Pinterest ↗</a><a href="#">YouTube ↗</a></div>
+        <div><small>CONTACT</small><a href="mailto:anjalirai2229@gmail.com">anjalirai2229@gmail.com</a><a href="tel:+917003961589">+91 70039 61589</a><p><Clock3 />Visit by prior appointment</p></div>
+        <div><small>SOCIAL</small><p>Official profiles coming soon.</p></div>
       </div>
       <div className="footer-bottom"><span>© 2026 Anjali Artist</span><span>Privacy · Terms</span><span>Har design pyaar se banaya gaya.</span></div>
     </footer>
